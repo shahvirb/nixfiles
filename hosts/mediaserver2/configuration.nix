@@ -24,6 +24,9 @@
   # users.users.${userSettings.username}.extraGroups = [ "mediaauthor" ];
 
   networking.firewall = lib.mkMerge [
+    { # Catalog WebUI: /home/shahvirb/gitsource/dispatcharr-fix-channels/src/webui/
+      allowedTCPPorts = [ 8001 ];
+    }
     { # Dispatcharr
       allowedTCPPorts = [ 9191 ];
     }
