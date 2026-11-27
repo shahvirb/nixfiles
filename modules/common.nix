@@ -21,6 +21,7 @@ with lib;
 
       nix = {
         settings.trusted-users = [ "root" userSettings.username ];
+        optimise.automatic = true;
 
         extraOptions = ''
           experimental-features = nix-command flakes
