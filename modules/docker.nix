@@ -15,7 +15,15 @@ assert lib.asserts.assertOneOf "storageDriver" storageDriver [
     enable = true;
     enableOnBoot = true;
     storageDriver = storageDriver;
-    autoPrune.enable = true;
+    autoPrune = {
+      enable = true;
+      dates = "weekly";
+      flags = [
+        "--all"
+        "--filter" "until=168h"
+        "--filter" "label!=keep"
+      ];
+    };
   };
   users.users.${userSettings.username}.extraGroups = [ "docker" ];
   environment.systemPackages = with pkgs; [
