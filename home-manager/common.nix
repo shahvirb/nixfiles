@@ -39,6 +39,12 @@ with lib;
       };
 
       programs.home-manager.enable = true;
+
+      services.home-manager.autoExpire = {
+        enable = true;
+        frequency = "weekly";
+        timestamp = "-30 days";
+      };
     }
     (mkIf (systemSettings.profile == "graphical") {
       home.packages = with pkgs; [
