@@ -14,5 +14,11 @@
     })
   ];
 
+  networking.firewall = lib.mkMerge [
+    { # hermes: Hindsight memory web UI (no auth, LAN only)
+      allowedTCPPorts = [ 19696 ];
+    }
+  ];
+
   system.stateVersion = "26.05";
 }
