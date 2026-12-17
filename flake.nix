@@ -75,7 +75,7 @@
     };
 
   inputs = {
-    nixpkgs-stable.url = "nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
 
     home-manager-unstable.url = "github:nix-community/home-manager/master";
