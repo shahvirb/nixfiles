@@ -4,6 +4,7 @@
 
   imports = [
     ./hardware-configuration.nix
+    ./doco-cd.nix
     ../../modules/common.nix
     ../../modules/proxmox-vm.nix
     ../../modules/1password.nix
