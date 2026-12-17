@@ -7,6 +7,7 @@
     ../../modules/common.nix
     ../../modules/1password.nix
     ../../modules/sshkeys.nix
+    ../../modules/doco-cd.nix
     ( import ../../modules/docker.nix {storageDriver = null; inherit pkgs userSettings lib;} )
   ];
 
