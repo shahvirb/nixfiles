@@ -15,9 +15,6 @@
     })
   ];
 
-  # Keep the gh token file until the GitHub App has soaked (docs/roadmap.md).
-  homelab.doco-cd.legacyGithubToken = true;
-
   networking.firewall = lib.mkMerge [
     { # hermes: Hindsight memory web UI (no auth, LAN only)
       allowedTCPPorts = [ 19696 ];
