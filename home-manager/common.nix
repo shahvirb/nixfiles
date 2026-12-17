@@ -8,7 +8,6 @@ with lib;
       
       home.packages = with pkgs; [
         dig
-        gh
         micro
         uv
         wget
@@ -36,6 +35,13 @@ with lib;
           user.name = userSettings.gitUserName;
           user.email = userSettings.gitUserEmail;
         };
+      };
+
+      # gh as git's credential helper for github.com on headless hosts
+      # (graphical hosts use git-credential-oauth below).
+      programs.gh = {
+        enable = true;
+        gitCredentialHelper.enable = systemSettings.profile != "graphical";
       };
 
       programs.home-manager.enable = true;
