@@ -58,9 +58,11 @@ in
           exit 0
         fi
         echo "fast-forwarded ''${before:0:7}..''${after:0:7}"
-        changed=$(git diff --name-only "$before" "$after" -- "hosts/${cfg.host}/")
+        # Config an app reads from the checkout lives in hosts/<host>/ or
+        # stacks/<stack>/config/ (e.g. Frigate, since 2026-12-20).
+        changed=$(git diff --name-only "$before" "$after" -- "hosts/${cfg.host}/" ":(glob)stacks/*/config/**")
         if [ -n "$changed" ]; then
-          echo "changed under hosts/${cfg.host}/ (restart any app that mounts one of these from the checkout):"
+          echo "changed under hosts/${cfg.host}/ or stacks/*/config/ (restart any app that mounts one of these from the checkout):"
           echo "$changed"
         fi
       '';

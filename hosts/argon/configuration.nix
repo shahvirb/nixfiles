@@ -8,6 +8,7 @@
     ../../modules/1password.nix
     ../../modules/sshkeys.nix
     ../../modules/doco-cd.nix
+    ../../modules/compose-monorepo-sync.nix
     ( import ../../modules/docker.nix {storageDriver = null; inherit pkgs userSettings lib;} )
   ];
 
@@ -43,5 +44,6 @@
     }
   ];
 
+  homelab.compose-monorepo-sync.enable = true;
   system.stateVersion = "23.11";
 }
